@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Example</title>
+</head>
+<body>
+<h1>Event Listener Example</h1>
+
+<button id="myButton">Click me</button>
+<p id="message">The button has not been clicked yet</p>
+
+<h2>Form</h2>
+<input id="nameBox">
+<button id="sendButton">Send</button>
+<p id="error"></p>
+
+<script>
+// Step 1 - variables
+let a = 5;
+let b = 3;
+console.log(a + b); // I think it will show 8
+console.log(a * b); // I think it will show 15
+
+// Step 3 - change the heading
+document.querySelector("h1").textContent = "My Button Page";
+
+// Step 2 and 4 - button with if/else
+const button = document.querySelector("#myButton");
+const message = document.querySelector("#message");
+let clicks = 0;
+
+button.addEventListener("click", function () {
+    clicks = clicks + 1;
+    if (clicks >= 10) {
+        message.textContent = "Wow, " + clicks + " clicks!";
+    } else {
+        message.textContent = "You clicked " + clicks + " times!";
+    }
+});
+
+// Step 5 - form check
+const sendButton = document.querySelector("#sendButton");
+sendButton.addEventListener("click", function () {
+    const nameBox = document.querySelector("#nameBox");
+    if (nameBox.value === "") {
+        document.querySelector("#error").textContent = "Please enter your name";
+    } else {
+        document.querySelector("#error").textContent = "Thanks!";
+    }
+});
+</script>
+</body>
+</html>
